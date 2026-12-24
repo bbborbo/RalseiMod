@@ -53,18 +53,6 @@ namespace RalseiMod.States.Ralsei.Weapon
                 return "SwingSpin";
             return (step % 2) == 0 ? "SwingR" : "SwingL";
         }
-        public override string GetAttackSoundString()
-        {
-            if (isComboFinisher)
-                return base.GetAttackSoundString();
-            return base.GetAttackSoundString();
-        }
-        public override string GetHitSoundString()
-        {
-            if (isComboFinisher)
-                return base.GetHitSoundString();
-            return base.GetHitSoundString();
-        }
 
         public override void TryAttack()
         {
@@ -104,14 +92,7 @@ namespace RalseiMod.States.Ralsei.Weapon
             base.characterBody.SetAimTimer(2f);
 
             if (base.isAuthority)
-            {
                 GetBulletAttack().Fire();
-
-                if (isComboFinisher)
-                    Util.PlaySound("Play_M1_basic_end_combo", gameObject);
-                else
-                    Util.PlaySound("Play_M1_basic", gameObject);
-            }
         }
         BulletAttack GetBulletAttack()
         {

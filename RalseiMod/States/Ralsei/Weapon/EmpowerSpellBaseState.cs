@@ -16,8 +16,6 @@ namespace RalseiMod.States.Ralsei.Weapon
 {
     public abstract class EmpowerSpellBaseState : BaseSkillState
 	{
-		public GameObject spellLightingEffectInstance;
-
 		public GameObject scopeOverlayprefab => Pacify.pacifyTargetingOverlayPrefab;
 		private OverlayController overlayController;
 		Animator animator;
@@ -63,7 +61,6 @@ namespace RalseiMod.States.Ralsei.Weapon
 
             Util.PlaySound(EmpowerSpellBaseState.enterSoundString, base.gameObject);
             this.loopSoundID = Util.PlaySound(EmpowerSpellBaseState.loopSoundString, base.gameObject);
-			//this.spellLightingEffectInstance = UnityEngine.Object.Instantiate<GameObject>(RalseiSurvivor.ralseiSpellPrepareEffect, this.transform);
 
 			//set targeting crosshairs
 			this.overlayController = HudOverlayManager.AddOverlay(gameObject, new OverlayCreationParams
@@ -159,9 +156,6 @@ namespace RalseiMod.States.Ralsei.Weapon
 			Util.PlaySound(EmpowerSpellBaseState.stopLoopSoundString, base.gameObject);
 			AkSoundEngine.StopPlayingID(this.loopSoundID);
 			this.RemoveOverlay(0f);
-			if (spellLightingEffectInstance)
-				//EntityState.Destroy(spellLightingEffectInstance);
-
 			animator.SetBool("spellReady", false);
 			PlayCrossfade("Gesture, Override", "PrepareSpellCancel", "SpellSpecial.playbackRate", 0.73f / attackSpeedStat, 0.1f / attackSpeedStat);
 

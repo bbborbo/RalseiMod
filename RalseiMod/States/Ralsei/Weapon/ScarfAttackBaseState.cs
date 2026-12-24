@@ -1,5 +1,4 @@
 ﻿using EntityStates;
-using EntityStates.Loader;
 using RalseiMod.Skills;
 using RoR2;
 using RoR2.Skills;
@@ -77,14 +76,6 @@ namespace RalseiMod.States.Ralsei.Weapon
         {
             return "SwingCenter";
         }
-        public virtual string GetAttackSoundString()
-        {
-            return new LoaderMeleeAttack().beginSwingSoundString;// "HenrySwordSwing";
-        }
-        public virtual string GetHitSoundString()
-        {
-            return "HenrySwordSwing";
-        }
         public override void OnExit()
         {
             base.OnExit();
@@ -112,7 +103,7 @@ namespace RalseiMod.States.Ralsei.Weapon
                 return;
 
             fired = true;
-            Util.PlaySound(GetAttackSoundString(), base.gameObject);
+            Util.PlaySound(isComboFinisher ? "Play_merc_m1_hard_swing" : "Play_loader_m1_swing", gameObject);
 
             if (isComboFinisher)
             {

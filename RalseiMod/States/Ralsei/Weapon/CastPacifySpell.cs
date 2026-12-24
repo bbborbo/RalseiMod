@@ -107,11 +107,6 @@ namespace RalseiMod.States.Ralsei.Weapon
             }
         }
 
-        public override void OnExit()
-        {
-			Util.PlaySound("Stop_R_cast_loop", gameObject);
-            base.OnExit();
-        }
         public bool CastToTargetServer(HurtBox hurtBox)
 		{
 			if (!hurtBox)
@@ -155,8 +150,6 @@ namespace RalseiMod.States.Ralsei.Weapon
 							ReplaceMinionAI(b);
 							EmpowerAndStunMinion(b);
 
-							Util.PlaySound("Play_R_cast_start", gameObject); //we play it a second time to get the secondary sfx to activate
-							Util.PlaySound("Play_R_target_hit", gameObject);
 							//b.inventory.GiveItem(RoR2Content.Items.MinionLeash);
 
 							if (Pacify.swarmsDuplicate && RunArtifactManager.instance.IsArtifactEnabled(RoR2Content.Artifacts.Swarms))
