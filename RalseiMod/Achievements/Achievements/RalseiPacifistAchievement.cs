@@ -17,17 +17,27 @@ namespace RalseiMod.Achievements
         private int killCount = 0;
         //public override BodyIndex LookUpRequiredBodyIndex() => BodyCatalog.FindBodyIndex("RalseiBody");
         public override BodyIndex LookUpRequiredBodyIndex() => BodyCatalog.FindBodyIndex(RalseiSurvivor.instance.bodyName);
+        public override void OnInstall()
+        {
+            base.OnInstall();
+            Run.onRunStartGlobal += ResetKillCount;
+        }
+
+        public override void OnUninstall()
+        {
+            Run.onRunStartGlobal -= ResetKillCount;
+            base.OnUninstall();
+        }
+
         public override void OnBodyRequirementMet()
         {
             base.OnBodyRequirementMet();
-            Run.onRunStartGlobal += ResetKillCount;
             Run.onClientGameOverGlobal += ClearCheck;
             On.RoR2.GlobalEventManager.OnCharacterDeath += KillCheck;
         }
 
         public override void OnBodyRequirementBroken()
         {
-            Run.onRunStartGlobal += ResetKillCount;
             Run.onClientGameOverGlobal -= ClearCheck;
             On.RoR2.GlobalEventManager.OnCharacterDeath -= KillCheck;
             base.OnBodyRequirementBroken();
@@ -57,10 +67,9 @@ namespace RalseiMod.Achievements
             bool flag = killCount == 0 && meetsBodyRequirement;
             killCount = 0;
 
-            if (!runReport.gameEnding.isWin || !flag || 
-                run == null || runReport == null || !(bool)runReport.gameEnding) 
+            if (!flag || !run || runReport == null || !runReport.gameEnding || !runReport.gameEnding.isWin)
                 return;
-            if (runReport.FindFirstPlayerInfo().bodyIndex != LookUpRequiredBodyIndex())
+            if (runReport.FindFirstPlayerInfo()?.bodyIndex != LookUpRequiredBodyIndex())
                 return;
             Grant();
         }
