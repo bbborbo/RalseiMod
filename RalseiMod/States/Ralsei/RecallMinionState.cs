@@ -39,10 +39,12 @@ namespace RalseiMod.States.Ralsei
             {
                 if (ally)
                 {
-                    if (ally.master.minionOwnership.ownerMaster != characterBody.master)
+                    if (!ally.master || !ally.master.minionOwnership || ally.master.minionOwnership.ownerMaster != characterBody.master)
                         continue;
 
                     CharacterBody allyBody = ally.master.GetBody();
+                    if (!allyBody || !allyBody.healthComponent.alive)
+                        continue;
                     
                     // 7.5 is the magic number to have all turrets on the teleporter platform
                     // needs to be slightly larger for the primordial telepot
