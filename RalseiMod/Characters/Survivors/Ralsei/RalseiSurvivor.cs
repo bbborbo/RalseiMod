@@ -579,7 +579,7 @@ namespace RalseiMod.Survivors.Ralsei
             {
                 args.attackSpeedMultAdd += empowerAttackSpeed * empowerCount;
                 args.moveSpeedMultAdd += empowerMoveSpeed * empowerCount;
-                args.cooldownMultAdd *= Mathf.Pow(1 - empowerCdr, empowerCount);
+                args.cooldownMultAdd += Mathf.Pow(1f - empowerCdr, empowerCount) - 1f;
                 args.baseRegenAdd += empowerRegen * (1 + 0.3f * (sender.level - 1));
                 args.armorAdd += empowerArmor * empowerCount;
                 if(!sender.isPlayerControlled)
