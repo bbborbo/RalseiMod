@@ -14,13 +14,15 @@ namespace RalseiMod.Survivors.Ralsei.Components
     [RequireComponent(typeof(ProjectileController))]
     class ProjectileBuffOnImpact : MonoBehaviour, IProjectileImpactBehavior
     {
+		private bool applied;
 		public BuffDef buffDef => ProtectSpell.blockBuff;
 		public float buffDuration => ProtectSpell.blockDuration;
 		public float buffRange => ProtectSpell.effectRange;
         public void OnProjectileImpact(ProjectileImpactInfo impactInfo)
         {
-			if (NetworkServer.active)
+			if (NetworkServer.active && !applied)
 			{
+				applied = true;
 				List<HealthComponent> list = new List<HealthComponent>();
 				SphereSearch sphereSearch = new SphereSearch();
 				sphereSearch.radius = buffRange;
