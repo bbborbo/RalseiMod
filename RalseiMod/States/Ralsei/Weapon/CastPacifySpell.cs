@@ -356,9 +356,6 @@ namespace RalseiMod.States.Ralsei.Weapon
 			Util.CleanseBody(victimBody, true, false, true, true, false, false);
 			victimBody.master.isBoss = false;
 
-			if(false)//victimBody.inventory.GetItemCount(RoR2Content.Items.InvadingDoppelganger) > 0)
-				victimBody.inventory.RemoveItem(RoR2Content.Items.InvadingDoppelganger);
-
 			CharacterMaster victimMaster = victimBody.master;
 			victimMaster.teamIndex = ownerBody.teamComponent.teamIndex;
 			victimBody.teamComponent.teamIndex = ownerBody.teamComponent.teamIndex;

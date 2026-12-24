@@ -15,8 +15,6 @@ namespace RalseiMod.States.Ralsei.Weapon
 {
     public abstract class SpellBombBaseState : AimThrowableBase
     {
-        public GameObject spellLightingEffectInstance;
-
         Animator animator;
         internal abstract float GetEffectRange();
         internal abstract GameObject GetProjectilePrefab();
@@ -26,9 +24,6 @@ namespace RalseiMod.States.Ralsei.Weapon
         internal bool teleportAllies = false;
         public override void OnEnter()
         {
-            //this.spellLightingEffectInstance = UnityEngine.Object.Instantiate<GameObject>(RalseiSurvivor.ralseiSpellPrepareEffect, this.transform);
-
-            base.detonationRadius = GetEffectRange();
             base.projectilePrefab = GetProjectilePrefab();
             base.baseMinimumDuration = GetCastTime();
             base.maxDistance = GetMaxDistance();
@@ -39,7 +34,7 @@ namespace RalseiMod.States.Ralsei.Weapon
 
             if (this.endpointVisualizerTransform)
             {
-                this.endpointVisualizerTransform.localScale = new Vector3(this.detonationRadius, this.detonationRadius, this.detonationRadius);
+                endpointVisualizerTransform.localScale = Vector3.one * GetEffectRange();
             }
             characterBody.AddBuff(RoR2Content.Buffs.Slow50);
 
@@ -61,9 +56,6 @@ namespace RalseiMod.States.Ralsei.Weapon
         public override void OnExit()
         {
             base.OnExit();
-
-            if (spellLightingEffectInstance)
-                //EntityState.Destroy(spellLightingEffectInstance);
 
             animator.SetBool("spellReady", false);
             PlayAnimation("Gesture, Override", "CastSpellSecondary", "SpellSecondary.playbackRate", 1f / base.attackSpeedStat);
